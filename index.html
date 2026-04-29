@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sejamos gregos na glória — TCC Rafael Abreu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --ink-light: #3d2e1a;
+    --parchment: #f5f0e8;
+    --parchment-dark: #ede5d0;
+    --parchment-deeper: #ddd3b8;
+    --accent-gold: #8b6914;
+    --accent-gold-light: #c9a84c;
+    --accent-red: #7a1c1c;
+    --accent-red-light: #c0392b;
+    --green-ancient: #1e4d2b;
+    --blue-ancient: #1a2e4a;
+    --serif: 'Playfair Display', Georgia, serif;
+    --body: 'Crimson Pro', Georgia, serif;
+    --display: 'Bebas Neue', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── Noise texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    border-bottom: 3px double var(--accent-gold);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    background: var(--parchment);
+  }
+
+  .hero::after {
+    content: '⸻  UFRGS · Departamento de História · 2014  ⸻';
+    display: block;
+    font-family: var(--body);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--accent-gold);
+    margin-top: 1rem;
+    text-transform: uppercase;
+  }
+
+  .hero-ornament {
+    font-size: 28px;
+    color: var(--accent-gold-light);
+    letter-spacing: 0.5em;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 5vw, 3.8rem);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.15;
+    color: var(--ink);
+    max-width: 820px;
+    margin: 0 auto 1rem;
+  }
+
+  .hero h1 em {
+    color: var(--accent-red);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-family: var(--body);
+    font-size: 1.05rem;
+    color: var(--ink-light);
+    max-width: 640px;
+    margin: 0 auto 0.5rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .hero-author {
+    font-family: var(--display);
+    letter-spacing: 0.2em;
+    font-size: 0.85rem;
+    color: var(--accent-gold);
+    margin-top: 1.2rem;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: var(--ink);
+    color: var(--parchment);
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    padding: 1.2rem 2.5rem;
+    text-align: center;
+    border-right: 1px solid rgba(245,240,232,0.15);
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--display);
+    font-size: 2.8rem;
+    color: var(--accent-gold-light);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: var(--body);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.6);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 800px) {
+    .main-layout { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { position: sticky; top: 2rem; }
+
+  .sidebar-section {
+    border: 1px solid var(--parchment-deeper);
+    background: var(--parchment-dark);
+    padding: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .sidebar-title {
+    font-family: var(--display);
+    letter-spacing: 0.15em;
+    font-size: 0.75rem;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--parchment-deeper);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--parchment);
+    border: 1px solid var(--parchment-deeper);
+    padding: 8px 10px;
+    font-family: var(--body);
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus { border-color: var(--accent-gold); }
+
+  .filter-group { margin-bottom: 0.6rem; }
+
+  .filter-label {
+    font-family: var(--body);
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .filter-select {
+    width: 100%;
+    background: var(--parchment);
+    border: 1px solid var(--parchment-deeper);
+    padding: 6px 8px;
+    font-family: var(--body);
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .filter-select:focus { border-color: var(--accent-gold); }
+
+  .reset-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    padding: 7px;
+    font-family: var(--display);
+    letter-spacing: 0.15em;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .reset-btn:hover { background: var(--accent-gold); color: var(--parchment); }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    color: var(--ink-light);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.6rem;
+  }
+
+  .cards-header-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cards-count {
+    font-family: var(--body);
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    font-style: italic;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--parchment-dark);
+    border: 1px solid var(--parchment-deeper);
+    border-top: 3px solid var(--accent-gold);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-top-color 0.2s;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(26,18,8,0.12);
+  }
+
+  .card.grego { border-top-color: var(--blue-ancient); }
+  .card.romano { border-top-color: var(--accent-red); }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.7rem;
+  }
+
+  .card-nome {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .card-origem-badge {
+    font-family: var(--display);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    padding: 3px 8px;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+
+  .badge-grego { background: var(--blue-ancient); color: var(--parchment); }
+  .badge-romano { background: var(--accent-red); color: var(--parchment); }
+
+  .card-jornal {
+    font-family: var(--body);
+    font-size: 0.8rem;
+    color: var(--accent-gold);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+
+  .cunho-pills {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 0.7rem;
+  }
+
+  .pill {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border: 1px solid;
+    font-family: var(--body);
+    letter-spacing: 0.04em;
+  }
+
+  .pill-legalista { border-color: var(--green-ancient); color: var(--green-ancient); }
+  .pill-federalista { border-color: var(--accent-red); color: var(--accent-red); }
+  .pill-ambos { border-color: var(--accent-gold); color: var(--accent-gold); }
+  .pill-indireto { border-color: var(--ink-light); color: var(--ink-light); }
+
+  .card-categoria {
+    font-family: var(--display);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-uso {
+    font-family: var(--body);
+    font-size: 0.9rem;
+    color: var(--ink-light);
+    line-height: 1.55;
+  }
+
+  .card-edicao {
+    font-family: var(--body);
+    font-size: 0.78rem;
+    color: var(--accent-gold);
+    font-style: italic;
+    margin-top: 0.7rem;
+    border-top: 1px solid var(--parchment-deeper);
+    padding-top: 0.5rem;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,18,8,0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--parchment);
+    border: 1px solid var(--parchment-deeper);
+    border-top: 5px solid var(--accent-gold);
+    max-width: 640px;
+    width: 100%;
+    padding: 2rem;
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideUp 0.2s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--ink-light);
+    line-height: 1;
+  }
+
+  .modal-close:hover { color: var(--accent-red); }
+
+  .modal-nome {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .modal-origem {
+    font-family: var(--display);
+    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+  }
+
+  .modal-section-title {
+    font-family: var(--display);
+    letter-spacing: 0.15em;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin: 1.2rem 0 0.3rem;
+    border-bottom: 1px solid var(--parchment-deeper);
+    padding-bottom: 4px;
+  }
+
+  .modal-text {
+    font-family: var(--body);
+    font-size: 1rem;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--ink-light);
+    font-family: var(--body);
+    font-style: italic;
+    grid-column: 1 / -1;
+  }
+
+  .empty-state::before {
+    content: '∅';
+    display: block;
+    font-size: 3rem;
+    font-style: normal;
+    color: var(--parchment-deeper);
+    margin-bottom: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--parchment-deeper);
+    text-align: center;
+    padding: 2rem;
+    font-family: var(--body);
+    font-size: 0.85rem;
+    line-height: 1.8;
+    margin-top: 4rem;
+    border-top: 3px double var(--accent-gold);
+  }
+
+  footer em { color: var(--accent-gold-light); font-style: italic; }
+
+  /* ── Animations ── */
+  .card { animation: fadeIn 0.3s ease both; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <span class="hero-ornament">✦ ✦ ✦</span>
+  <h1>"Sejamos gregos na glória<br>/ e na <em>virtude</em>, romanos"</h1>
+  <p class="hero-sub">Os usos da Antiguidade clássica na imprensa periódica sul-rio-grandense no discurso de construção da Nação em <em>O Correio da Liberdade</em> e <em>O Noticiador</em> (1831–1835)</p>
+  <p class="hero-author">Rafael Santos de Abreu &nbsp;·&nbsp; Orientador: Prof. Dr. Anderson Zalewski Vargas</p>
+</header>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num" id="stat-total">20</span>
+    <span class="stat-label">Autores clássicos</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">10</span>
+    <span class="stat-label">Gregos</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">10</span>
+    <span class="stat-label">Romanos</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">2</span>
+    <span class="stat-label">Periódicos</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">1831</span>
+    <span class="stat-label">Ano inicial</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">1835</span>
+    <span class="stat-label">Ano final</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <p class="sidebar-title">Buscar</p>
+      <input class="search-input" type="text" id="busca" placeholder="Autor, uso, citação…" oninput="filtrar()">
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-title">Filtros</p>
+      <div class="filter-group">
+        <span class="filter-label">Periódico</span>
+        <select class="filter-select" id="f-jornal" onchange="filtrar()">
+          <option value="">Todos</option>
+          <option value="Correio">Correio da Liberdade</option>
+          <option value="Noticiador">O Noticiador</option>
+          <option value="Ambos">Ambos os jornais</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Cunho político</span>
+        <select class="filter-select" id="f-cunho" onchange="filtrar()">
+          <option value="">Todos</option>
+          <option value="legalista">Legalista / Monarquista</option>
+          <option value="federalista">Federalista / Liberal</option>
+          <option value="ambos">Ambos os cunhos</option>
+          <option value="indireto">Referência indireta</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Origem</span>
+        <select class="filter-select" id="f-origem" onchange="filtrar()">
+          <option value="">Todos</option>
+          <option value="Grego">Gregos</option>
+          <option value="Romano">Romanos</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Categoria de uso</span>
+        <select class="filter-select" id="f-cat" onchange="filtrar()">
+          <option value="">Todas</option>
+          <option value="Legitimação retórica">Legitimação retórica</option>
+          <option value="Crítica à decadência moral">Crítica à decadência moral</option>
+          <option value="Defesa da monarquia constitucional">Defesa da monarquia</option>
+          <option value="Defesa do federalismo">Defesa do federalismo</option>
+          <option value="Exemplos virtuosos">Exemplos virtuosos</option>
+          <option value="Importância das leis">Importância das leis</option>
+        </select>
+      </div>
+      <button class="reset-btn" onclick="resetar()">Limpar filtros</button>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-title">Legenda</p>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--blue-ancient)"></div>
+        Autor grego
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent-red)"></div>
+        Autor romano
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--green-ancient)"></div>
+        Cunho legalista
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent-red-light)"></div>
+        Cunho federalista
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent-gold)"></div>
+        Ambos / Indireto
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main>
+    <div class="cards-header">
+      <span class="cards-header-title">Corpus de autores clássicos</span>
+      <span class="cards-count" id="cards-count">20 registros</span>
+    </div>
+    <div class="cards-grid" id="grid"></div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="fecharModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="fecharModal()">&times;</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <em>"Os dois jornais, apesar de posições políticas opostas, compartilham o mesmo repertório clássico<br>e o mesmo horizonte moralista, utilizando os autores greco-romanos como auctoritas para projetos nacionais distintos."</em>
+  <br><br>
+  TCC · Licenciatura em História · UFRGS · Porto Alegre, 2014<br>
+  Banco de dados elaborado a partir dos dados de pesquisa de Rafael Santos de Abreu
+</footer>
+
+<script>
+const dados = [
+  { nome:"Cícero", origem:"Romano", jornal:"Ambos", cunho:"ambos",
+    edicao:"Correio da Liberdade nº 01 a todos; O Noticiador nº 08, 16, 47, 73, 78",
+    categoria:"Legitimação retórica",
+    uso:"Modelo de eloquência e autoridade retórica. Usado por jornais de posições opostas — demonstrando que o mesmo autor servia ao centralismo e ao federalismo. A epígrafe do Correio invoca o bem comum (De Officiis, com referência equivocada ao Livro III em vez do I), evidenciando o uso instrumental dos clássicos.",
+    citacao:'"Unum debet esse omnibus propositum…" — epígrafe do Correio da Liberdade',
+    obra:"De Officiis; Obras retóricas" },
+  { nome:"Virgílio", origem:"Romano", jornal:"Noticiador", cunho:"federalista",
+    edicao:"O Noticiador nº 26, p. 107 — citação da Eneida",
+    categoria:"Crítica à decadência moral",
+    uso:"Condena a avareza e o tráfico de escravos com a 'fome amaldiçoada do ouro'. O jornal usa Virgílio para reforçar que o lucro fácil degrada instituições e costumes.",
+    citacao:'"Quis non mortalia pectora cogis, auri sacra fames?" — Eneida',
+    obra:"Eneida" },
+  { nome:"Demóstenes", origem:"Grego", jornal:"Correio", cunho:"legalista",
+    edicao:"Correio da Liberdade nº 01, 17 abr. 1831, p. 01",
+    categoria:"Legitimação retórica",
+    uso:"Invocado como modelo de eloquência, mas o redator se coloca em posição de humildade — tópos retórico do orador modesto: afirma não possuir 'a pomposa eloquência de um Cícero ou de um Demóstenes'.",
+    citacao:"Referência indireta — tópos da humildade retórica",
+    obra:"Discursos e filípicas" },
+  { nome:"Políbio", origem:"Grego", jornal:"Correio", cunho:"legalista",
+    edicao:"Correio da Liberdade nº 31, p. 121",
+    categoria:"Defesa da monarquia constitucional",
+    uso:"Referência à sua teoria da anaciclose — sucessão cíclica das formas de governo. A decadência causada pelo acúmulo de riquezas ilustra a crítica à transformação da aristocracia em oligarquia e depois em despotismo.",
+    citacao:"Referência à teoria da anaciclose",
+    obra:"Histórias (Livros VI)" },
+  { nome:"Tito Lívio", origem:"Romano", jornal:"Noticiador", cunho:"federalista",
+    edicao:"O Noticiador nº 64, 20 ago. 1832 (referência indireta)",
+    categoria:"Crítica à decadência moral",
+    uso:"A visão liviana de que a pobreza (paupertas) e a frugalidade (frugalitas) sustentaram a República, enquanto o luxo e a avareza (avaritia) levaram à ruína. Crítica à corrupção dos costumes no Brasil imperial.",
+    citacao:"Referência indireta à historiografia liviana",
+    obra:"Ab Urbe Condita" },
+  { nome:"Salústio", origem:"Romano", jornal:"Noticiador", cunho:"federalista",
+    edicao:"O Noticiador nº 73, p. 302; nº 78, p. 320",
+    categoria:"Crítica à decadência moral",
+    uso:"A tese salustiana: o medo de Cartago manteve Roma unida; após sua destruição, a fortuna e a ambitio corromperam o Estado. Advertência contra o facciosismo e a divisão partidária no Brasil regencial.",
+    citacao:"Referência temática à queda da República Romana",
+    obra:"A Conjuração de Catilina; A Guerra de Jugurta" },
+  { nome:"Tucídides", origem:"Grego", jornal:"Noticiador", cunho:"federalista",
+    edicao:"O Noticiador nº 06, p. 21",
+    categoria:"Defesa do federalismo",
+    uso:"A stasis (guerra civil) em Córcira como metáfora das divisões políticas brasileiras. A passagem sobre a inversão dos sentidos das palavras é aplicada ao período regencial: coragem vira temeridade, moderação vira covardia.",
+    citacao:"Referência à descrição da stasis em Córcira",
+    obra:"História da Guerra do Peloponeso, Livro III" },
+  { nome:"Platão", origem:"Grego", jornal:"Ambos", cunho:"ambos",
+    edicao:"Correio da Liberdade nº 09, p. 33–35; O Noticiador nº 64, p. 264",
+    categoria:"Importância das leis",
+    uso:"Legalistas usam Platão para criticar a democracia (risco de anarquia e tirania — analogia do navio desgovernado). Federalistas o evocam para exaltar o legislador virtuoso que governa segundo as leis imutáveis da natureza.",
+    citacao:"'o virtuoso discípulo de Platão' — referência a Fócion",
+    obra:"A República; As Leis" },
+  { nome:"Aristóteles", origem:"Grego", jornal:"Correio", cunho:"legalista",
+    edicao:"Correio da Liberdade nº 09 (indireto)",
+    categoria:"Defesa da monarquia constitucional",
+    uso:"A classificação aristotélica das formas de governo (monarquia, aristocracia, democracia) é subjacente aos argumentos sobre 'monarquias moderadas'. O governo de um só, quando respeita as leis, é superior à democracia.",
+    citacao:"Referência implícita à teoria das formas de governo",
+    obra:"Política; Constituição de Atenas" },
+  { nome:"Ésquines", origem:"Grego", jornal:"Noticiador", cunho:"federalista",
+    edicao:"O Noticiador nº 64, 20 ago. 1832, p. 263 — Contra Ctesifonte",
+    categoria:"Importância das leis",
+    uso:"A defesa de Ésquines das leis atenienses contra a coroação de Demóstenes é comparada à necessidade de defender as leis brasileiras. A 'coroa de ouro' (opulência) vs. a 'coroa de murta' (moderação cívica).",
+    citacao:"Referência ao discurso Contra Ctesifonte",
+    obra:"Contra Ctesifonte" },
+  { nome:"Plutarco", origem:"Grego", jornal:"Ambos", cunho:"ambos",
+    edicao:"Correio da Liberdade nº 11, 18, 30; O Noticiador nº 16, p. 61",
+    categoria:"Exemplos virtuosos",
+    uso:"Principal fonte de exempla morais. As Vidas Paralelas fornecem modelos cívicos a serem imitados: Temístocles, Pelópidas, Camilo, Cincinato, Fócion. É o mais citado de todos os autores em ambos os jornais.",
+    citacao:"Fonte central de 'exemplos de virtude'",
+    obra:"Vidas Paralelas" },
+  { nome:"Homero", origem:"Grego", jornal:"Correio", cunho:"legalista",
+    edicao:"Correio da Liberdade nº 06, p. 23",
+    categoria:"Exemplos virtuosos",
+    uso:"Referências a Aquiles e Heitor para construir o ethos heroico e épico. Serve também ao tópos da humildade: o redator afirma não possuir 'a força de Alcides' (Hércules).",
+    citacao:"Referência indireta a Aquiles, Heitor e Alcides",
+    obra:"Ilíada; Odisseia" },
+  { nome:"Xenofonte", origem:"Grego", jornal:"Correio", cunho:"legalista",
+    edicao:"Correio da Liberdade nº 30–31 (referência indireta)",
+    categoria:"Defesa da monarquia constitucional",
+    uso:"A Constituição de Atenas (atribuída a Xenofonte, o 'Velho Oligarca') critica a democracia ateniense, reforçando o argumento de que o governo popular leva à anarquia e ao despotismo.",
+    citacao:"Referência à Constituição de Atenas (Ps.-Xenofonte)",
+    obra:"Constituição de Atenas (Velho Oligarca)" },
+  { nome:"Isócrates", origem:"Grego", jornal:"Correio", cunho:"indireto",
+    edicao:"Sem citação direta — horizonte retórico do período",
+    categoria:"Defesa da monarquia constitucional",
+    uso:"Sua defesa da monarquia constitucional e da unidade grega contra a Pérsia (no Panegírico) é análoga à defesa da unidade imperial brasileira contra o federalismo 'desagregador'. Presente no horizonte sem citação explícita.",
+    citacao:"Referência implícita ao Panegírico",
+    obra:"Panegírico; Filipe" },
+  { nome:"Heródoto", origem:"Grego", jornal:"Correio", cunho:"legalista",
+    edicao:"Correio da Liberdade nº 09, p. 33",
+    categoria:"Defesa da monarquia constitucional",
+    uso:"Usado para confirmar que Pisístrato governou segundo as leis e costumes tradicionais, sem alterar as magistraturas — exemplo de 'monarquia moderada' que alia força e respeito às instituições.",
+    citacao:"Referência ao governo de Pisístrato",
+    obra:"Histórias" },
+  { nome:"Sêneca", origem:"Romano", jornal:"Correio", cunho:"legalista",
+    edicao:"Correio da Liberdade nº 13, p. 49",
+    categoria:"Crítica à decadência moral",
+    uso:"Referência ao estoicismo e à virtude da moderação. Sêneca é invocado como autoridade moral contra o luxo e a decadência dos costumes.",
+    citacao:"Referência ao estoicismo senequiano",
+    obra:"Cartas a Lucílio; De Beneficiis" },
+  { nome:"Quintiliano", origem:"Romano", jornal:"Noticiador", cunho:"federalista",
+    edicao:"O Noticiador nº 13, p. 51",
+    categoria:"Legitimação retórica",
+    uso:"Referência à Institutio Oratoria como modelo de formação retórica. Mostra a preocupação dos redatores com a eloquência como ferramenta política legítima.",
+    citacao:"Referência à Institutio Oratoria",
+    obra:"Institutio Oratoria" },
+  { nome:"Horácio", origem:"Romano", jornal:"Noticiador", cunho:"federalista",
+    edicao:"O Noticiador nº 42, p. 182",
+    categoria:"Crítica à decadência moral",
+    uso:"Citações sobre a virtude e a brevidade da vida. Presença registrada pelo TCC sem detalhamento específico do conteúdo citado.",
+    citacao:"Referência a temas horacianos (virtude, brevidade)",
+    obra:"Odes; Epístolas" },
+  { nome:"Terêncio", origem:"Romano", jornal:"Noticiador", cunho:"federalista",
+    edicao:"O Noticiador nº 72, p. 295",
+    categoria:"Exemplos virtuosos",
+    uso:"Menção à comédia romana, possivelmente para citar o célebre verso 'Homo sum, humani nihil a me alienum puto' (Sou homem; nada do que é humano me é estranho) — apelo ao humanismo e à solidariedade cívica.",
+    citacao:'"Homo sum, humani nihil a me alienum puto" — Heauton Timorumenos',
+    obra:"Heauton Timorumenos (O Punitivo de Si Mesmo)" },
+  { nome:"Eurípides", origem:"Grego", jornal:"Noticiador", cunho:"federalista",
+    edicao:"O Noticiador nº 58, p. 242",
+    categoria:"Exemplos virtuosos",
+    uso:"Temas trágicos — justiça, vingança, destino — usados como metáforas para a situação política conturbada. Os tragediógrafos evocam a inevitabilidade das consequências da hybris (arrogância) política.",
+    citacao:"Referência aos temas da tragédia grega",
+    obra:"Tragédias (Medeia, Bacantes, etc.)" },
+];
+
+let filtrados = [...dados];
+
+function cunhoPill(c) {
+  const map = { legalista:['pill-legalista','legalista'], federalista:['pill-federalista','federalista'], ambos:['pill-ambos','ambos'], indireto:['pill-indireto','indireto'] };
+  const [cls,txt] = map[c]||['pill-indireto',c];
+  return `<span class="pill ${cls}">${txt}</span>`;
+}
+
+function jornalLabel(j) {
+  if (j==='Correio') return 'Correio da Liberdade';
+  if (j==='Noticiador') return 'O Noticiador';
+  return 'Ambos os periódicos';
+}
+
+function renderCards(lista) {
+  const grid = document.getElementById('grid');
+  document.getElementById('cards-count').textContent = lista.length + ' registro' + (lista.length!==1?'s':'');
+  document.getElementById('stat-total').textContent = lista.length;
+  if (!lista.length) {
+    grid.innerHTML = '<div class="empty-state">Nenhum autor encontrado com esses filtros.</div>';
+    return;
+  }
+  grid.innerHTML = lista.map((d,i) => `
+    <div class="card ${d.origem.toLowerCase()}" style="animation-delay:${i*0.04}s" onclick="abrirModal(${dados.indexOf(d)})">
+      <div class="card-top">
+        <span class="card-nome">${d.nome}</span>
+        <span class="card-origem-badge badge-${d.origem.toLowerCase()}">${d.origem}</span>
+      </div>
+      <p class="card-jornal">${jornalLabel(d.jornal)}</p>
+      <div class="cunho-pills">${cunhoPill(d.cunho)}</div>
+      <p class="card-categoria">${d.categoria}</p>
+      <p class="card-uso">${d.uso.length > 160 ? d.uso.slice(0,157)+'…' : d.uso}</p>
+      <p class="card-edicao">${d.edicao}</p>
+    </div>
+  `).join('');
+}
+
+function filtrar() {
+  const q = document.getElementById('busca').value.toLowerCase();
+  const j = document.getElementById('f-jornal').value;
+  const c = document.getElementById('f-cunho').value;
+  const o = document.getElementById('f-origem').value;
+  const cat = document.getElementById('f-cat').value;
+  filtrados = dados.filter(d => {
+    const txt = (d.nome+d.uso+d.edicao+d.categoria+d.jornal+d.obra+d.citacao).toLowerCase();
+    if (q && !txt.includes(q)) return false;
+    if (j && !d.jornal.includes(j)) return false;
+    if (c && d.cunho !== c) return false;
+    if (o && d.origem !== o) return false;
+    if (cat && d.categoria !== cat) return false;
+    return true;
+  });
+  renderCards(filtrados);
+}
+
+function resetar() {
+  document.getElementById('busca').value='';
+  document.getElementById('f-jornal').value='';
+  document.getElementById('f-cunho').value='';
+  document.getElementById('f-origem').value='';
+  document.getElementById('f-cat').value='';
+  filtrar();
+}
+
+function abrirModal(idx) {
+  const d = dados[idx];
+  document.getElementById('modal-content').innerHTML = `
+    <p class="modal-nome">${d.nome}</p>
+    <p class="modal-origem">${d.origem} · ${jornalLabel(d.jornal)}</p>
+    <div class="cunho-pills">${cunhoPill(d.cunho)}<span class="pill pill-indireto" style="border-color:var(--accent-gold);color:var(--accent-gold)">${d.categoria}</span></div>
+    <p class="modal-section-title">Uso retórico</p>
+    <p class="modal-text">${d.uso}</p>
+    <p class="modal-section-title">Citação / referência no periódico</p>
+    <p class="modal-text" style="font-style:italic">${d.citacao}</p>
+    <p class="modal-section-title">Obra(s) evocada(s)</p>
+    <p class="modal-text">${d.obra}</p>
+    <p class="modal-section-title">Edição(ões)</p>
+    <p class="modal-text">${d.edicao}</p>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function fecharModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay') || e.currentTarget.classList.contains('modal-close')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', e => { if (e.key==='Escape') fecharModal({target:document.getElementById('modal-overlay')}); });
+
+renderCards(dados);
+</script>
+</body>
+</html>
